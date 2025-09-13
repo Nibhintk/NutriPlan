@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPlan - Nutrition & Diet Planning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥗 NutriPlan</h1>
+            <p>Your personalized nutrition and diet planning companion</p>
+        </div>
+
+        <div class="dashboard">
+            <!-- Nutrition Search Section -->
+            <div class="card search-section">
+                <h3>🔍 Nutritional Info Finder</h3>
+                <div class="search-bar">
+                    <input type="text" id="foodSearch" class="search-input" placeholder="Search for any food item (e.g., apple, chicken breast, quinoa)">
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                </div>
+                <div id="searchResults" class="hidden">
+                    <div class="nutrition-results" id="nutritionCards"></div>
+                </div>
+                <div id="searchLoading" class="loading hidden">Searching for nutritional information...</div>
+            </div>
+
+            <!-- Profile Setup -->
+            <div class="card">
+                <h3>👤 Profile Setup</h3>
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="13" max="120" value="25">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" min="100" max="250" value="170">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" min="30" max="300" value="70">
+                    </div>
+                    <div class="form-group">
+                        <label for="goal">Fitness Goal</label>
+                        <select id="goal">
+                            <option value="maintain">Maintain Weight</option>
+                            <option value="lose">Lose Weight</option>
+                            <option value="gain">Gain Weight</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity">
+                            <option value="sedentary">Sedentary</option>
+                            <option value="light">Lightly Active</option>
+                            <option value="moderate">Moderately Active</option>
+                            <option value="very">Very Active</option>
+                            <option value="extra">Extremely Active</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="updateProfile" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Update Profile</button>
+                <div id="dailyCalories" class="progress-chart">
+                    <h4>Daily Calorie Target: <span id="calorieTarget">2000</span> kcal</h4>
+                </div>
+            </div>
+
+            <!-- Diet Planner -->
+            <div class="card">
+                <h3>🍽️ Diet Planner</h3>
+                <button id="generateMealPlan" class="btn btn-primary" style="width: 100%; margin-bottom: 20px;">Generate Meal Plan</button>
+                <div id="mealPlan" class="meal-plan hidden"></div>
+            </div>
+
+            <!-- Health Warnings -->
+            <div class="card">
+                <h3>⚠️ Health Warnings & Recommendations</h3>
+                <div id="healthWarnings">
+                    <p style="color: #718096; text-align: center; padding: 20px;">Search for food items to see health warnings and recommendations based on your profile.</p>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="card">
+                <h3>📈 Progress Tracker</h3>
+                <div class="progress-chart">
+                    <h4>Weekly Calorie Progress</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="calorieProgress" style="width: 65%"></div>
+                    </div>
+                    <p>Calories consumed: <span id="caloriesConsumed">1300</span> / <span id="dailyTarget">2000</span> kcal</p>
+                </div>
+                <div class="progress-chart">
+                    <h4>Weight Progress</h4>
+                    <div id="weightChart" style="margin-top: 10px;">
+                        <p style="color: #718096;">Track your weight changes over time</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                            <div style="text-align: center;">
+                                <div style="font-weight: bold; color: #667eea;">Start</div>
+                                <div>70 kg</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-weight: bold; color: #667eea;">Current</div>
+                                <div>68.5 kg</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-weight: bold; color: #667eea;">Goal</div>
+                                <div>65 kg</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Workout Suggestions -->
+            <div class="card">
+                <h3>💪 Workout Suggestions</h3>
+                <div id="workoutResults" class="workout-list hidden"></div>
+            </div>
+
+        </div>
+    </div>
+
+   <script src="script.js"></script>
+
+</body>
+</html>
